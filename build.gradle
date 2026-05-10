@@ -1,0 +1,37 @@
+ plugins {
+    id 'java'
+    id 'application' // Ermöglicht das Ausführen der Main-Klasse
+    id 'com.diffplug.spotless' version '6.25.0' // Das Spotless-Plugin
+}
+
+repositories {
+    mavenCentral() // Quelle für JUnit und Plugins
+}
+
+application {
+    // Anforderung: main() in catcafe.Main ausführen
+    mainClass = 'catcafe.Main'
+}
+
+dependencies {
+    // Anforderung: JUnit Version 6.x (Jupiter)
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.0.0-M1'
+}
+
+test {
+    // Anforderung: JUnit-Tests mit Gradle ausführen
+    useJUnitPlatform()
+}
+
+spotless {
+    java {
+        // Anforderung: Google Java Format mit 4 Leerzeichen und String-Umbruch
+        googleJavaFormat('1.17.0')
+            .aosp()                // .aosp() setzt den Einzug auf 4 Leerzeichen
+            .reflowLongStrings()   // Lange Strings werden umgebrochen
+
+        // Optional: Importe aufräumen
+        removeUnusedImports()
+    }
+}
+

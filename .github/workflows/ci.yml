@@ -1,0 +1,32 @@
+name: Cat-Cafe CI Pipeline
+
+on:
+    push:
+        branches: [ "main", "master" ] # Reagiert auf beide möglichen Namen des Hauptzweigs
+
+jobs:
+    automation-task:
+        runs-on: ubuntu-latest # Ein virtueller Computer bei GitHub führt das aus
+
+        steps:
+            - name: Code von GitHub laden
+              uses: actions/checkout@v4
+
+            - name: Java installieren
+              uses: actions/setup-java@v4
+              with:
+                  java-version: '21'
+                  distribution: 'temurin'
+                  cache: gradle
+
+            # SCHRITT 1: Kompilieren
+            - name: Projekt bauen
+              run: ./gradlew assemble
+
+            # SCHRITT 2: JUnit-Tests ausführen
+            - name: Tests starten
+              run: ./gradlew test
+
+            # SCHRITT 3: Formatierung prüfen
+            - name: Spotless Check
+              run: ./gradlew spotlessCheck
